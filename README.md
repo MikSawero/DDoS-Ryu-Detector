@@ -39,17 +39,26 @@ To validate detection accuracy against realistic network conditions, the custom 
 
 ```text
 DDoS-Ryu-Detector/
-├── autoencoder.py       # PyTorch DDoSAutoencoder neural network architecture
-├── model_training.py    # Model training script (2500 epochs), MinMaxScaler fitting & 3-sigma threshold export
-├── ddos_detector.py     # Main Ryu SDN controller app (AdaptiveDDoSMonitor) with real-time inference & blocking
-├── topo_ddos.py         # Custom Mininet topology with dynamic host addition & mixed traffic/attack generator
-├── start.sh             # Automated startup script (cleans ports/Mininet, starts Ryu in background & runs topology)
-├── ryu.conf             # Ryu OpenFlow TCP listen port configuration (port 6653)
-├── ddos_model.pth       # Pre-trained PyTorch Autoencoder weights
-├── scaler.pkl           # Fitted Scikit-learn MinMaxScaler artifact
-├── threshold.txt        # Calibrated reconstruction error threshold (0.03415)
-├── data.csv             # Labeled dataset used for Autoencoder training
-└── flow_stats.csv       # Raw OpenFlow telemetry logs
+    ├── src/
+    │   ├── autoencoder.py       # PyTorch DDoSAutoencoder neural network architecture
+    │   ├── model_training.py    # Model training script (2500 epochs), MinMaxScaler fitting & 3-sigma threshold
+    │   └── ddos_detector.py     # Main Ryu SDN controller app (AdaptiveDDoSMonitor) with real-time mitigation
+    ├── simulation/
+    │   └── topo_ddos.py         # Custom Mininet topology with dynamic host addition & mixed traffic/attack generator
+    ├── models/
+    │   ├── ddos_model.pth       # Pre-trained PyTorch Autoencoder weights
+    │   ├── scaler.pkl           # Fitted Scikit-learn MinMaxScaler artifact
+    │   └── threshold.txt        # Calibrated reconstruction error threshold (0.03415)
+    ├── data/
+    │   └── data.csv             # Labeled dataset used for Autoencoder training
+    ├── config/
+    │   └── ryu.conf             # Ryu OpenFlow TCP listen port configuration (port 6653)
+    ├── scripts/
+    │   └── start.sh             # Automated startup script
+    ├── tests/
+    │   └── test_detector.py     # Automated unit & inference tests (pytest)
+    ├── requirements.txt         # Python dependencies
+    └── README.md
 ```
 
 ---
