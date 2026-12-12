@@ -12,7 +12,7 @@ def train():
     print("Starting learning process...")
     
     try:
-        df = pd.read_csv('data.csv', header=0, names=[
+        df = pd.read_csv('data/data.csv', header=0, names=[
             'timestamp', 'datapath_id', 'ip_src', 'ip_dst', 'in_port', 'protocol', 
             'total_packets', 'total_bytes', 'duration_sec', 'flow_bytes_per_sec',
             'flow_packets_per_sec', 'avg_packet_size', 'flows_count_of_src_ip', 'label'
@@ -64,14 +64,14 @@ def train():
         
         threshold = loss_mean + (3 * loss_std)
 
-    print(f"--- STATYSTYKI ---")
+    print(f"--- TRAINING STATISTICS ---")
     print(f"Avg: {loss_mean:.6f}")
     print(f"Max: {mse_losses.max().item():.6f}")
     print(f"New threshold: {threshold:.6f}")
 
-    torch.save(model.state_dict(), 'ddos_model.pth')
-    joblib.dump(scaler, 'scaler.pkl')
-    with open('threshold.txt', 'w') as f:
+    torch.save(model.state_dict(), 'models/ddos_model.pth')
+    joblib.dump(scaler, 'models/scaler.pkl')
+    with open('models/threshold.txt', 'w') as f:
         f.write(str(threshold))
 
     print("Saved model")
